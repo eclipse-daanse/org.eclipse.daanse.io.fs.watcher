@@ -1,5 +1,7 @@
 name: Build, Test and Deploy
 
+# A push to main deploys fresh snapshots; the weekly run keeps them from expiring in quiet
+# times, and a run can be started by hand.
 on:
   push:
     branches:
@@ -7,6 +9,9 @@ on:
   pull_request:
     branches:
       - 'main'
+  workflow_dispatch:
+  schedule:
+    - cron: '23 3 * * 1'
 
 jobs:
   build_test:
@@ -18,7 +23,7 @@ jobs:
     uses: eclipse-daanse/.github/.github/workflows/reuse_java_build_test.yml@main
 
   maven_deploy:
-    if: ${{ github.ref == 'refs/heads/main' && github.event_name == 'push' }}
+    if: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
     needs: build_test
     uses: eclipse-daanse/.github/.github/workflows/reuse_java_deploy.yml@main
     secrets: inherit
