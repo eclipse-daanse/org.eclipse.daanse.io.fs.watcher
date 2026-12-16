@@ -13,6 +13,7 @@
 */
 package org.eclipse.daanse.io.fs.watcher.api.integration;
 
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.osgi.framework.Bundle;
 import org.osgi.framework.BundleContext;
@@ -23,7 +24,7 @@ import org.osgi.test.junit5.context.BundleContextExtension;
 @ExtendWith(BundleContextExtension.class)
 class BundleActivationTest {
 
-    @org.junit.jupiter.api.Test
+    @Test
     void isBundleActive(@InjectBundleContext BundleContext bundleContext) throws Exception {
         BundleAssert.assertThat(bundleContext.getBundle()).isInState(Bundle.ACTIVE)
                 .hasSymbolicName("org.eclipse.daanse.io.fs.watcher.api");
